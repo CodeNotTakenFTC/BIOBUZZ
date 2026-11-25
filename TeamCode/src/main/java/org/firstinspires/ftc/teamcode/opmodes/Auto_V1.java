@@ -37,7 +37,7 @@ public class Auto_V1 extends LinearOpMode {
         // ------------------------- //
 
         // charging sequence
-        outtake.setRPM(6000 * outtakePower);
+        outtake.runOuttake(outtakePower);
         aimTurretAndWait(drive, turret);
         sleep(chargeTime);
         intake.intake();

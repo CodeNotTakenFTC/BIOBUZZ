@@ -18,8 +18,8 @@ import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 
 @Config
-@TeleOp(name="MAIN_MAIN", group="MAIN")
-public class MAIN_MAIN extends LinearOpMode {
+@TeleOp(name="MAIN_MAIN_V1", group="MAIN")
+public class MAIN_MAIN_V1 extends LinearOpMode {
 
     private static double outtakePower = 0.575;
     public static double kTurn = 0.025;
@@ -117,10 +117,10 @@ public class MAIN_MAIN extends LinearOpMode {
             lastLB = lb;
 
             if(outtakeToggle) {
-                outtake.setRPM(6000.0 * outtakePower);
+                outtake.runOuttake(outtakePower);
             }
             else if (gamepad1.left_trigger > 0.1) {
-                outtake.setRPM(6000.0);
+                outtake.runOuttake(1.0);
             }
             else outtake.stop();
 
