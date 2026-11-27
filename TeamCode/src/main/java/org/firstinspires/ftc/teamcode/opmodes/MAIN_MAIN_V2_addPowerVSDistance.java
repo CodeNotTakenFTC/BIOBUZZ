@@ -4,6 +4,8 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -13,6 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
@@ -30,7 +33,7 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
 
     // Intake and outtake and flower toggle flags
     private boolean intakeToggle = false;
-    private boolean lastRB = false;   // previous right bumper state
+    private boolean lastRB = false;
     private boolean outtakeToggle = false;
     private boolean lastLB = false;
     private boolean flowerToggle = false;
@@ -43,6 +46,9 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
     private boolean manualMode = false;
     private boolean xWasPressed = false;
 
+    // Pedro setup
+    private Follower follower;
+
     @Override
     public void runOpMode() {
         // Hardware Mapping
@@ -52,11 +58,9 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
         DcMotor backRight = hardwareMap.get(DcMotor.class, "br"); // port 3
 
         IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
-
         OuttakeSubsystem outtake = new OuttakeSubsystem(hardwareMap);
 
-        Pose2d beginPose = new Pose2d(-40, -52, Math.toRadians(0)); // TODO must match end of AUTO
-        MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
+        Pose startPose = new Pose(32, 20, 0); // TODO must match end of AUTO
         TurretSubsystem turret = new TurretSubsystem(hardwareMap, false);
 
         // Motor Directions
@@ -79,6 +83,10 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
         // FTC Dashboard and Camera Stream
         FtcDashboard dashboard = FtcDashboard.getInstance();
         dashboard.startCameraStream(limelight, 30);
+
+        // Pedro
+        follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
 
         waitForStart();
 
@@ -111,8 +119,8 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
             // ----------------------------------------
             // UPDATE ROBOT POSITION
             // ----------------------------------------
-            drive.updatePoseEstimate();
-            Pose2d robotPose = drive.localizer.getPose();
+            follower.update();
+            Pose robotPose = follower.pose();
 
             // ----------------------------------------
             // GET APRILTAG DISTANCE
@@ -139,8 +147,8 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
             // CALCULATE ODOMETRY DISTANCE
             // ----------------------------------------
             double odometryDistance = Math.hypot(
-                    TurretSubsystem.TARGET_X - robotPose.position.x,
-                    TurretSubsystem.TARGET_Y - robotPose.position.y
+                    TurretSubsystem.TARGET_X - robotPose.x(),
+                    TurretSubsystem.TARGET_Y - robotPose.y()
             );
 
             // ----------------------------------------
@@ -175,7 +183,6 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
             // ----------------------------------------
             // AUTOMATIC POWER UPDATES
             // ----------------------------------------
-
             double selectedDistance = 0;
             boolean distanceAvailable = false;
 
@@ -283,9 +290,9 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
             // ----------------------------------------
             // POSE RESET
             // ----------------------------------------
-            if (gamepad1.dpad_right) {
-                drive.updatePoseEstimate();
-                drive.localizer.setPose(new Pose2d(64, -64, Math.toRadians(0)));
+            if (gamepad1.dpadRightWasPressed()) {
+                //drive.updatePoseEstimate();
+                follower.setPose(new Pose(136, 8, 0));
             }
 
             // ----------------------------------------
@@ -309,9 +316,9 @@ public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
             telemetry.addData("Outtake Power", outtakePower);
             telemetry.addLine("--- TURRET ---");
             telemetry.addData("Turret Mode", manualMode ? "MANUAL" : "AUTO");
-            telemetry.addData("Robot X", robotPose.position.x);
-            telemetry.addData("Robot Y", robotPose.position.y);
-            telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading.toDouble()));
+            telemetry.addData("Robot X", robotPose.x());
+            telemetry.addData("Robot Y", robotPose.y());
+            telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
             telemetry.addData("Turret Encoder", turret.getCurrentPosition());
             telemetry.addData("Turret Target", turret.getTargetPosition());
             telemetry.addLine("--- POWER/VELOCITY ---");

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.acmerobotics.roadrunner.Pose2d;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -14,8 +15,8 @@ public class TurretSubsystem {
     // ==========================================
     // FIELD TARGET (inches)
     // ==========================================
-    public static double TARGET_X = 0.0;    // 0
-    public static double TARGET_Y = -9.0;    //-9
+    public static double TARGET_X = 72.0;    //  0 RR
+    public static double TARGET_Y = 63.0;    // -9 RR
 
     // ==========================================
     // MOTOR / GEARING
@@ -29,8 +30,7 @@ public class TurretSubsystem {
     // ==========================================
     private static final double MIN_ANGLE = -90.0;
     private static final double MAX_ANGLE = 170.0;
-    private static final double MAX_POWER = 0.8;
-
+    private static final double MAX_POWER = 1.0;
     // ==========================================
     // CONSTRUCTOR
     // ==========================================
@@ -52,6 +52,7 @@ public class TurretSubsystem {
     // UPDATE TURRET AIM
     // ==========================================
 
+    // ROADRUNNER
     public void update(Pose2d robotPose) {
 
         // Difference between target and robot
@@ -77,6 +78,30 @@ public class TurretSubsystem {
         int targetTicks = (int) (angleDegrees * TICKS_PER_DEGREE);
 
         // Command motor
+        turretMotor.setTargetPosition(targetTicks);
+        turretMotor.setPower(MAX_POWER);
+    }
+
+    // PEDROPATHING
+    public void update(Pose robotPose) {
+        double deltaX = TARGET_X - robotPose.x();
+        double deltaY = TARGET_Y - robotPose.y();
+
+        double targetAngle = Math.atan2(deltaY, deltaX);
+        double turretAngle = targetAngle - robotPose.heading();
+
+        turretAngle = Math.atan2(
+                Math.sin(turretAngle),
+                Math.cos(turretAngle)
+        );
+
+        double angleDegrees = Math.toDegrees(turretAngle);
+
+        angleDegrees = Math.max(MIN_ANGLE,
+                Math.min(MAX_ANGLE, angleDegrees));
+
+        int targetTicks = (int) (angleDegrees * TICKS_PER_DEGREE);
+
         turretMotor.setTargetPosition(targetTicks);
         turretMotor.setPower(MAX_POWER);
     }
