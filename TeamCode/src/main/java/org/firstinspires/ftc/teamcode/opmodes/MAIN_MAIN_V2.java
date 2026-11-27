@@ -21,8 +21,8 @@ import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
 @Config
-@TeleOp(name="MAIN_MAIN_V2_addPowerVSDistance", group="MAIN")
-public class MAIN_MAIN_V2_addPowerVSDistance extends LinearOpMode {
+@TeleOp(name="MAIN_MAIN_V2", group="MAIN")
+public class MAIN_MAIN_V2 extends LinearOpMode {
 
     private static double outtakePower = 0.58;
 
