@@ -32,6 +32,7 @@ public class Auto_PedroTest extends LinearOpMode {
     private final double outtakePower = 0.56;
     private final double chargeTime = 3000;
     private final double waitTime = 1200;
+    private final double flowerWait = 500;
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
@@ -39,9 +40,9 @@ public class Auto_PedroTest extends LinearOpMode {
     private final Pose start = p.of(60, 8, 0);
     private final Pose garden = p.of(8, 8, 0);
     private final Pose farFlowerStart = p.of(8, 8, 0);
-    private final Pose farFlower = p.of(46.5, 124.0, 270);
+    private final Pose farFlower = p.of(46.5, 118.0, 270);
     private final Pose farFlowerControl1 = p.of(28.6439, 113.7405, 0);
-    private final Pose farFlowerCollect = p.of(46.5, 130.0, 270);
+    private final Pose farFlowerCollect = p.of(46.5, 124.0, 270);
 
     public Path startToGarden() {
         return line(start, garden).linear(start, garden);
@@ -74,7 +75,7 @@ public class Auto_PedroTest extends LinearOpMode {
 
                 // COLLECT FROM FAR FLOWER
                 instant(() -> intake.flowerDown()),
-                waitMs(500),
+                waitMs(flowerWait),
                 follow(follower, farFlowerCollect()),
 
                 // SHOOT 4 - TIP 2
@@ -88,7 +89,7 @@ public class Auto_PedroTest extends LinearOpMode {
 
     private Command shootPollen() {
         return sequential(
-                instant(() -> turret.update(follower.pose())),
+                //instant(() -> turret.update(follower.pose())),
                 waitUntil(() -> Math.abs(turret.getTargetPosition()
                         - turret.getCurrentPosition()) <= 10),
                 instant(() -> outtake.openFeedServo()),
@@ -120,6 +121,9 @@ public class Auto_PedroTest extends LinearOpMode {
 
         while (opModeIsActive()) {
             follower.update();
+
+            turret.update(follower.pose());
+
             Scheduler.execute();
             // add your other methods needed in the loop here
 

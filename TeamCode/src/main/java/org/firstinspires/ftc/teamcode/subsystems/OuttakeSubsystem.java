@@ -18,7 +18,7 @@ public class OuttakeSubsystem {
     private static final double TICKS_PER_REV = 28.0;
     private static final double MAX_RPM = 6000.0;
 
-    public static double P = 22.0;
+    public static double P = 30.0;
     public static double I = 0.0;
     public static double D = 0.0;
     public static double F = 13.0;
