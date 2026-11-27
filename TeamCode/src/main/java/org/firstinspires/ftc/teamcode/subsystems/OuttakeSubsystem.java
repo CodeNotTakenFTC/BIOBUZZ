@@ -78,8 +78,6 @@ public class OuttakeSubsystem {
         feedServo.setPosition(SERVO_CLOSED);
     }
 
-
-
     public double getVelocity() {
         return outtakeMotor.getVelocity();
     }
