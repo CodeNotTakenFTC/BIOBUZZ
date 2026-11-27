@@ -18,7 +18,7 @@ public class OuttakeSubsystem {
     private static final double TICKS_PER_REV = 28.0;
     private static final double MAX_RPM = 6000.0;
 
-    public static double P = 30.0;
+    public static double P = 25.0;
     public static double I = 0.0;
     public static double D = 0.0;
     public static double F = 13.0;
@@ -46,10 +46,16 @@ public class OuttakeSubsystem {
         closeFeedServo();
     }
 
-    // Apply Dashboard PIDF values
+    // Automatically update PIDF when Dashboard values change
     public void updatePIDF() {
-        PIDFCoefficients coefficients = new PIDFCoefficients(P, I, D, F);
-        outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficients);
+
+        PIDFCoefficients current = outtakeMotor.getPIDFCoefficients(
+                DcMotor.RunMode.RUN_USING_ENCODER);
+
+        if (current.p != P || current.i != I || current.d != D || current.f != F) {
+            PIDFCoefficients coefficients = new PIDFCoefficients(P, I, D, F);
+            outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficients);
+        }
     }
 
     // Run outtake using power from 0.0 to 1.0
