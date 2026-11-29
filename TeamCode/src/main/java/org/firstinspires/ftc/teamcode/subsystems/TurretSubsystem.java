@@ -15,7 +15,7 @@ public class TurretSubsystem {
     // ==========================================
     // FIELD TARGET (inches)
     // ==========================================
-    public static double TARGET_X = 63.0;    //  0 RR
+    public static double TARGET_X = 72.0;    //  0 RR
     public static double TARGET_Y = 72.0;    // -9 RR
 
     // ==========================================

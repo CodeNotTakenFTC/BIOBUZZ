@@ -27,7 +27,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
     private static double outtakePower = 0.58;
 
     // Power calculation flags
-    private boolean useAprilTagPower = false;
     private boolean useOdometryPower = false;
     private boolean outtakeManualMode = false;
 
@@ -38,7 +37,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
     private boolean lastLB = false;
     private boolean flowerToggle = false;
     private boolean lastX = false;
-    private boolean lastL3 = false;
     private boolean lastR3 = false;
     private boolean lastB = false;
 
@@ -60,14 +58,14 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
         IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
         OuttakeSubsystem outtake = new OuttakeSubsystem(hardwareMap);
 
-        Pose startPose = new Pose(32, 20, 0); // TODO must match end of AUTO
+        Pose startPose = new Pose(12, 120, 0); // TODO must match end of AUTO
         TurretSubsystem turret = new TurretSubsystem(hardwareMap, false);
 
         // Motor Directions
         frontLeft.setDirection(DcMotor.Direction.REVERSE);
-        backLeft.setDirection(DcMotor.Direction.REVERSE);
-        frontRight.setDirection(DcMotor.Direction.FORWARD);
-        backRight.setDirection(DcMotor.Direction.FORWARD);
+        backLeft.setDirection(DcMotor.Direction.FORWARD);
+        frontRight.setDirection(DcMotor.Direction.REVERSE);
+        backRight.setDirection(DcMotor.Direction.REVERSE);
 
         // Zero Power Behavior
         frontLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -123,27 +121,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             Pose robotPose = follower.pose();
 
             // ----------------------------------------
-            // GET APRILTAG DISTANCE
-            // ----------------------------------------
-            double distanceInches = 0;
-            boolean aprilTagDetected = false;
-
-            LLResult result = limelight.getLatestResult();
-
-            if (result != null && result.isValid() && !result.getFiducialResults().isEmpty()) {
-                LLResultTypes.FiducialResult tag = result.getFiducialResults().get(0);
-                Pose3D pose = tag.getTargetPoseCameraSpace();
-
-                double distanceMeters = Math.hypot(pose.getPosition().x, pose.getPosition().z);
-                distanceInches = distanceMeters * 39.37;
-
-                aprilTagDetected = true;
-                telemetry.addData("AprilTag ID", tag.getFiducialId());
-            } else {
-                telemetry.addData("AprilTag", "Not Detected");
-            }
-
-            // ----------------------------------------
             // CALCULATE ODOMETRY DISTANCE
             // ----------------------------------------
             double odometryDistance = Math.hypot(
@@ -155,23 +132,12 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // SELECT POWER MODE
             // ----------------------------------------
 
-            // L3 = AprilTag automatic mode
-            if (gamepad1.left_stick_button && !lastL3) {
-                useAprilTagPower = true;
-                useOdometryPower = false;
-                outtakeManualMode = false;
-            }
-            lastL3 = gamepad1.left_stick_button;
-
-
             // R3 = Odometry automatic mode
             if (gamepad1.right_stick_button && !lastR3) {
-                useAprilTagPower = false;
                 useOdometryPower = true;
                 outtakeManualMode = false;
             }
             lastR3 = gamepad1.right_stick_button;
-
 
             // B = Manual mode toggle
             if (gamepad1.b && !lastB) {
@@ -186,18 +152,28 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             double selectedDistance = 0;
             boolean distanceAvailable = false;
 
-            if (useAprilTagPower && aprilTagDetected) {
-                selectedDistance = distanceInches;
-                distanceAvailable = true;
-            }
-            else if (useOdometryPower) {
+            if (useOdometryPower) {
                 selectedDistance = odometryDistance;
                 distanceAvailable = true;
             }
 
+            // TODO: adjust these for actual field conditions
+            double Y_MAX = 0.6;
+            double Y_MIN = 0.58;
+            double X_MAX = 42;
+            double X_MIN = 36;
+
             // Update power continuously in automatic mode
             if (!outtakeManualMode && distanceAvailable) {
 
+                outtakePower = Y_MIN;
+                if (selectedDistance > X_MIN) {
+                    double slope = (Y_MAX - Y_MIN) / (X_MAX - X_MIN);
+                    outtakePower = Math.min(Y_MAX, Y_MIN + slope * (selectedDistance - X_MIN));
+
+                }
+
+            /*
                 if (selectedDistance < 36) {
                     outtakePower = 0.58;
                 }
@@ -207,6 +183,7 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
                 else {
                     outtakePower = 0.62;
                 }
+           */
             }
 
             // ----------------------------------------
@@ -228,6 +205,8 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // ----------------------------------------
             // OUTTAKE CONTROLS / TOGGLE
             // ----------------------------------------
+            outtake.updatePIDF();
+
             boolean lb = gamepad1.left_bumper;
 
             if (lb && !lastLB) {
@@ -292,7 +271,7 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // ----------------------------------------
             if (gamepad1.dpadRightWasPressed()) {
                 //drive.updatePoseEstimate();
-                follower.setPose(new Pose(136, 8, 0));
+                follower.setPose(new Pose(8, 136, 180));
             }
 
             // ----------------------------------------
@@ -309,7 +288,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // ----------------------------------------
             telemetry.addData("Power Mode",
                     outtakeManualMode ? "MANUAL" :
-                            useAprilTagPower ? "APRILTAG AUTO" :
                             useOdometryPower ? "ODOMETRY AUTO" : "FIXED POWER");
 
             telemetry.addData("Selected Distance", "%.1f", selectedDistance);

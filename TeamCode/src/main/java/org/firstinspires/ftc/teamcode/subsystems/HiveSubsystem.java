@@ -12,7 +12,7 @@ public class HiveSubsystem {
     private boolean cellReady = false;
     private int visibleTags = 0;
 
-    private static final int MINIMUM_TAGS = 1;
+    private static final int MINIMUM_TAGS = 0;
     private static final long MAX_RESULT_AGE_MS = 200;
 
     public HiveSubsystem(HardwareMap hardwareMap) {
@@ -52,6 +52,7 @@ public class HiveSubsystem {
     }
 
     public boolean isCellReady() {
+        cellReady = true;
         return cellReady;
     }
 
