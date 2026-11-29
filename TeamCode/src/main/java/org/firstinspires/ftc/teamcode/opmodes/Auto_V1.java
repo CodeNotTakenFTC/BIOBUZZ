@@ -38,6 +38,7 @@ public class Auto_V1 extends LinearOpMode {
 
         // charging sequence
         outtake.setRPM(6000 * outtakePower);
+
         aimTurretAndWait(drive, turret);
         sleep(chargeTime);
         intake.intake();
@@ -57,7 +58,7 @@ public class Auto_V1 extends LinearOpMode {
 
         // drive to in front of near flower
         Action path2 = drive.actionBuilder(drive.localizer.getPose())
-                .strafeTo(new Vector2d(24, -48))
+                .strafeTo(new Vector2d(24, -40))
                 .build();
         Actions.runBlocking(driveAndAim(path2, drive, turret));
 
@@ -96,7 +97,7 @@ public class Auto_V1 extends LinearOpMode {
 
         // collect 4 pollen from far flower
         Action path4 = drive.actionBuilder(drive.localizer.getPose())
-                .strafeTo(new Vector2d(-54, -16))
+                .strafeTo(new Vector2d(-57, -16))
                 .waitSeconds(waitTime)
                 .strafeTo(new Vector2d(-45, -16))
                 .build();
