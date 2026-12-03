@@ -40,8 +40,8 @@ public class Constants {
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(0.8823101163849117);
-        c.yPodOffset.set(7.094389547513226);
+        c.xPodOffset.set(2.1618517177311456);
+        c.yPodOffset.set(5.600049476923906);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
@@ -50,27 +50,27 @@ public class Constants {
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller primaryTranslationalForward = Controller.proportional(0.27389819550178585);
-                Controller secondaryTranslationalForward = Controller.proportional(0.10119806454333576);
-                Controller primaryTranslationalLateral = Controller.proportional(0.36576793699380705);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.13514147921993414);
+                Controller primaryTranslationalForward = Controller.proportional(0.4560469842322175);
+                Controller secondaryTranslationalForward = Controller.proportional(0.1684971748739566);
+                Controller primaryTranslationalLateral = Controller.proportional(0.598626364229386);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.22117644599171088);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
 
-                c.coast.set(Controller.proportionalFeedforward(0.01865312913976227));
-                c.brake.set(Controller.proportionalFeedforward(0.01585515976879793));
+                c.coast.set(Controller.proportionalFeedforward(0.012591566416000089));
+                c.brake.set(Controller.proportionalFeedforward(0.010702831453600075));
 
-                c.headingFeedback.set(Controller.proportional(4.161958660763113));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04920618399590018, 0.0038405563031143715));
+                c.headingFeedback.set(Controller.proportional(5.803943974246704));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.05377227443696536, 0.006296012876153302));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(0.08841838510720783, 0.05846897395141575));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(9.077704514561614E-4, 0.0015851039518597467));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.12799253997970803, 0.04130880904610841));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(6.895832936799646E-4, 0.0023915299099762097));
 
-                c.maxAchievableForwardVelocity.set(54.876775252650795);
-                c.maxAchievableStrafeVelocity.set(45.49459429382769);
-                c.naturalForwardDeceleration.set(41.15218751033153);
-                c.naturalStrafeDeceleration.set(72.10101211976041);
+                c.maxAchievableForwardVelocity.set(66.67587063981445);
+                c.maxAchievableStrafeVelocity.set(52.739339924988734);
+                c.naturalForwardDeceleration.set(48.55311060127899);
+                c.naturalStrafeDeceleration.set(75.75209961685195);
             }
     );
 }
