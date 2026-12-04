@@ -10,6 +10,7 @@ import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import java.util.HashSet;
@@ -17,6 +18,7 @@ import java.util.Set;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+@Disabled
 @Autonomous(name = "Auto_HiveTest")
 public class Auto_HiveTest extends LinearOpMode {
 
@@ -25,7 +27,7 @@ public class Auto_HiveTest extends LinearOpMode {
 
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose start = p.of(58, 8, 0);
+    private final Pose start = p.of(55, 8, 0);
 
     private static final int MIN_TAGS_FOR_READY = 2;
 

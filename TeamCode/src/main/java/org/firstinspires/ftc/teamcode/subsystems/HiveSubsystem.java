@@ -12,7 +12,7 @@ public class HiveSubsystem {
     private boolean cellReady = false;
     private int visibleTags = 0;
 
-    private static final int MINIMUM_TAGS = 2; // change back to 1 or 2
+    private static final int MINIMUM_TAGS = 4; // change back to 1 or 2
     private static final long MAX_RESULT_AGE_MS = 200;
 
     public HiveSubsystem(HardwareMap hardwareMap) {

@@ -53,7 +53,7 @@ public class Auto_PedroV2 extends LinearOpMode {
     private final Pose farFlowerCollectInFront = p.of(52, 118, 270);
     private final Pose farFlowerCollect = p.of(50, 128, 270);
     private final Pose nearShooting = p.of(58, 15, 90);
-    private final Pose nearToFarControl = p.of(68, 93, 0);
+    private final Pose nearToFarControl = p.of(76, 70, 0);
     private final Pose nearFlower = p.of(25, 48, 0);
     private final Pose flowerToFlowerControl = p.of(15, 97, 0);
     private final Pose nearFlowerCollect = p.of(15.5, 48, 0);

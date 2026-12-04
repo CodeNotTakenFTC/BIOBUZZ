@@ -28,7 +28,7 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
 
     // Power calculation flags
     private boolean useOdometryPower = false;
-    private boolean outtakeManualMode = false;
+    private boolean outtakeManualMode = true;
 
     // Intake and outtake and flower toggle flags
     private boolean intakeToggle = false;
