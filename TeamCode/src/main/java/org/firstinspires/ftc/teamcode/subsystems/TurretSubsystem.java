@@ -15,8 +15,8 @@ public class TurretSubsystem {
     // ==========================================
     // FIELD TARGET (inches)
     // ==========================================
-    public static double TARGET_X = 72.0;    //  0 RR
-    public static double TARGET_Y = 72.0;    // -9 RR
+    public static double TARGET_X = 52;    //  0 RR  48 great for teleop
+    public static double TARGET_Y = 62;    // -9 RR  62
 
     // ==========================================
     // MOTOR / GEARING
@@ -82,7 +82,7 @@ public class TurretSubsystem {
         turretMotor.setPower(MAX_POWER);
     }
 
-    // PEDROPATHING
+    // PEDRO PATHING
     public void update(Pose robotPose) {
         double deltaX = TARGET_X - robotPose.x();
         double deltaY = TARGET_Y - robotPose.y();

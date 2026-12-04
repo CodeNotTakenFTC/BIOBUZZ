@@ -58,7 +58,7 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
         IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
         OuttakeSubsystem outtake = new OuttakeSubsystem(hardwareMap);
 
-        Pose startPose = new Pose(12, 120, 0); // TODO must match end of AUTO
+        Pose startPose = new Pose(12, 100, 0); // TODO must match end of AUTO
         TurretSubsystem turret = new TurretSubsystem(hardwareMap, false);
 
         // Motor Directions
@@ -270,8 +270,7 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // POSE RESET
             // ----------------------------------------
             if (gamepad1.dpadRightWasPressed()) {
-                //drive.updatePoseEstimate();
-                follower.setPose(new Pose(8, 136, 180));
+                follower.setPose(new Pose(8, 136, 270));
             }
 
             // ----------------------------------------

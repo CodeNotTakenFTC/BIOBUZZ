@@ -34,32 +34,32 @@ public class Auto_PedroTest extends LinearOpMode {
     private HiveSubsystem hive;
 
     private final double outtakePower = 0.56;
-    private final double chargeTime = 5500;
-    private final double waitTime = 1200;
-    private final double flowerWait = 1000;
-    private final double limelightWait = 3000;
+    private final double chargeTime = 5000;
+    private final double waitTime = 1000;
+    private final double flowerWait = 800;
+    private final double limelightWait = 500;
 
-    private ElapsedTime autoTimer = new ElapsedTime();
+    private ElapsedTime pathTimer = new ElapsedTime();
 
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose start = p.of(58, 8, 0);
+    private final Pose start = p.of(55, 8, 0);
 
-    private final Pose garden = p.of(8, 8, 0);
+    private final Pose garden = p.of(11, 8, 0);
     private final Pose gardenAway = p.of(16, 8, 0);
-    private final Pose farShooting = p.of(58, 118, 270);
+    private final Pose farShooting = p.of(58, 124, 270);
     private final Pose farFlowerControl = p.of(29, 114, 0);
-    private final Pose farFlowerCollectInFront = p.of(48, 118, 270);
-    private final Pose farFlowerCollect = p.of(48, 122, 270); //TODO 124-126 on real field
+    private final Pose farFlowerCollectInFront = p.of(52, 118, 270);
+    private final Pose farFlowerCollect = p.of(52, 128, 270);
     private final Pose nearShooting = p.of(58, 15, 90);
     private final Pose nearToFarControl = p.of(68, 93, 0);
-    private final Pose nearFlower = p.of(24, 48, 0);
+    private final Pose nearFlower = p.of(25, 48, 0);
     private final Pose flowerToFlowerControl = p.of(15, 97, 0);
-    private final Pose nearFlowerCollect = p.of(12, 48, 0);
+    private final Pose nearFlowerCollect = p.of(15.5, 48, 0);
     private final Pose nearShootToParkControl = p.of(25, 34, 0);
 
-    private final Pose park = p.of(12, 120, 0);
+    private final Pose park = p.of(12, 100, 0);
 
 
     public Path startToGarden() {
@@ -70,7 +70,7 @@ public class Auto_PedroTest extends LinearOpMode {
         return line(garden, gardenAway).linear(garden, gardenAway);
     }
 
-    public Path gardenToFarShooting() {
+    public Path gardenAwayToFarShooting() {
         return curve(gardenAway, farFlowerControl, farShooting).linear(gardenAway, farShooting);
     }
 
@@ -102,8 +102,12 @@ public class Auto_PedroTest extends LinearOpMode {
         return line(nearFlower, nearFlowerCollect).linear(nearFlower, nearFlowerCollect);
     }
 
-    public Path nearFlowerCollectToNearShooting() {
-        return line(nearFlowerCollect, nearShooting).linear(nearFlowerCollect, nearShooting);
+    public Path nearFlowerCollectToNearFlower() {
+        return line(nearFlowerCollect, nearFlower).linear(nearFlowerCollect, nearFlower);
+    }
+
+    public Path nearFlowerToNearShooting() {
+        return line(nearFlower, nearShooting).linear(nearFlower, nearShooting);
     }
 
     public Path nearFlowerToFarShooting() {
@@ -132,10 +136,11 @@ public class Auto_PedroTest extends LinearOpMode {
 
                 // COLLECT GARDEN AND DRIVE TO FAR FLOWER
                 follow(follower, startToGarden()),
-                //waitMs(100),
+                waitMs(100),
                 follow(follower, gardenToAwayFromGarden()),
-                //waitMs(100),
-                follow(follower, gardenToFarShooting()),
+                waitMs(100),
+                follow(follower, gardenAwayToFarShooting()),
+
                 // SHOOT 4 IF CELL TIPPED
                 shootPollen(),
                 //scoreHive(),
@@ -143,10 +148,11 @@ public class Auto_PedroTest extends LinearOpMode {
                 // COLLECT FROM FAR FLOWER
                 instant(() -> intake.flowerDown()),
                 follow(follower, farShootingToFarFlowerInFront()),
-                follow(follower, farFlowerCollect()),
+                followWithTimeout(farFlowerCollect(), 1000),
                 waitMs(flowerWait),
                 follow(follower, farFlowerCollectToFarShooting()),
                 instant(() -> intake.flowerUp()),
+
                 // SHOOT 4 IF CELL TIPPED - *TIP 2*
                 shootPollen(),
                 //scoreHive(),
@@ -154,18 +160,21 @@ public class Auto_PedroTest extends LinearOpMode {
                 // DRIVE TO NEAR FLOWER, COLLECT, DRIVE TO FAR SHOOTING
                 follow(follower, farShootingToNearFlower()),
                 instant(() -> intake.flowerDown()),
-                follow(follower, nearFlowerCollect()),
+                waitMs(500),
+                followWithTimeout(nearFlowerCollect(), 1000),
                 waitMs(flowerWait),
-                follow(follower, nearFlowerCollectToNearShooting()),
+                follow(follower, nearFlowerCollectToNearFlower()),
                 instant(() -> intake.flowerUp()),
-                //follow(follower, nearFlowerToFarShooting()),
+                //follow(follower, nearFlowerToNearShooting()),
+                follow(follower, nearFlowerToFarShooting()),
+
                 // SHOOT 4 IF CELL TIPPED - *TIP 2.5*
                 shootPollen(),
                 //scoreHive(),
 
                 // PARK
-                follow(follower, nearShootingToPark())
-                //follow(follower, farShootingToPark())
+                //follow(follower, nearShootingToPark())
+                follow(follower, farShootingToPark())
         );
     }
 
@@ -206,6 +215,22 @@ public class Auto_PedroTest extends LinearOpMode {
         );
     }
 
+    private Command followWithTimeout(Path path, double timeoutMs) {
+        return sequential(
+                instant(() -> pathTimer.reset()),
+
+                follow(follower, path).until(
+                        () -> pathTimer.milliseconds() >= timeoutMs
+                ),
+
+                instant(() -> {
+                    if (follower.following()) {
+                        follower.stop();
+                    }
+                })
+        );
+    }
+
     @Override
     public void runOpMode() {
 
@@ -226,7 +251,7 @@ public class Auto_PedroTest extends LinearOpMode {
 
         if (isStopRequested()) return;
 
-        autoTimer.reset();
+        pathTimer.reset();
 
         schedule(autoRoutine());
 
