@@ -25,8 +25,8 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
-@Autonomous(name = "Auto_PedroTest")
-public class Auto_PedroTest extends LinearOpMode {
+@Autonomous(name = "Auto_PedroV2")
+public class Auto_PedroV2 extends LinearOpMode {
 
     private IntakeSubsystem intake;
     private OuttakeSubsystem outtake;
@@ -46,12 +46,12 @@ public class Auto_PedroTest extends LinearOpMode {
 
     private final Pose start = p.of(55, 8, 0);
 
-    private final Pose garden = p.of(11, 8, 0);
+    private final Pose garden = p.of(10, 8, 0);
     private final Pose gardenAway = p.of(16, 8, 0);
     private final Pose farShooting = p.of(58, 124, 270);
     private final Pose farFlowerControl = p.of(29, 114, 0);
     private final Pose farFlowerCollectInFront = p.of(52, 118, 270);
-    private final Pose farFlowerCollect = p.of(52, 128, 270);
+    private final Pose farFlowerCollect = p.of(50, 128, 270);
     private final Pose nearShooting = p.of(58, 15, 90);
     private final Pose nearToFarControl = p.of(68, 93, 0);
     private final Pose nearFlower = p.of(25, 48, 0);
@@ -82,8 +82,12 @@ public class Auto_PedroTest extends LinearOpMode {
         return line(farFlowerCollectInFront, farFlowerCollect).linear(farFlowerCollectInFront, farFlowerCollect);
     }
 
+    public Path farFlowerCollectToInFront() {
+        return line(farFlowerCollect, farFlowerCollectInFront).linear(farFlowerCollect, farFlowerCollectInFront);
+    }
+
     public Path farFlowerCollectToFarShooting() {
-        return line(farFlowerCollect, farShooting).linear(farFlowerCollect, farShooting);
+        return line(farFlowerCollectInFront, farShooting).linear(farFlowerCollectInFront, farShooting);
     }
 
     public Path farShootingToNearShooting() {
@@ -150,6 +154,7 @@ public class Auto_PedroTest extends LinearOpMode {
                 follow(follower, farShootingToFarFlowerInFront()),
                 followWithTimeout(farFlowerCollect(), 1000),
                 waitMs(flowerWait),
+                follow(follower, farFlowerCollectToInFront()),
                 follow(follower, farFlowerCollectToFarShooting()),
                 instant(() -> intake.flowerUp()),
 
