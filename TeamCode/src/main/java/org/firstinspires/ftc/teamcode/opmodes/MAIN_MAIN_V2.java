@@ -24,7 +24,8 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 @TeleOp(name="MAIN_MAIN_V2", group="MAIN")
 public class MAIN_MAIN_V2 extends LinearOpMode {
 
-    private static double outtakePower = 0.58;
+    private static final double PULLEY_RATIO = 1.5;
+    private double outtakePower = 0.58 * PULLEY_RATIO;
 
     // Power calculation flags
     private boolean useOdometryPower = false;
@@ -192,13 +193,13 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             if (outtakeManualMode) {
 
                 if (gamepad1.dpad_down) {
-                    outtakePower = 0.575;
+                    outtakePower = 0.575 * PULLEY_RATIO;
                 }
                 else if (gamepad1.dpad_left) {
-                    outtakePower = 0.60;
+                    outtakePower = 0.60 * PULLEY_RATIO;
                 }
                 else if (gamepad1.dpad_up) {
-                    outtakePower = 0.62;
+                    outtakePower = 0.62 * PULLEY_RATIO;
                 }
             }
 
