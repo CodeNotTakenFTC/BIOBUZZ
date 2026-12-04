@@ -33,8 +33,8 @@ public class Auto_PedroV2 extends LinearOpMode {
     private TurretSubsystem turret;
     private HiveSubsystem hive;
 
-    private final double PULLEY_RATIO = 1.5;
-    private final double outtakePower = 0.56 * PULLEY_RATIO;
+    private final double PULLEY_RATIO = 1.0;
+    private final double outtakePower = 0.565 * PULLEY_RATIO;
     private final double chargeTime = 5000;
     private final double waitTime = 1000;
     private final double flowerWait = 800;

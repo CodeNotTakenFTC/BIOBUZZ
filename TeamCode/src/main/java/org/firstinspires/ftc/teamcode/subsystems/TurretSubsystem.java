@@ -28,8 +28,8 @@ public class TurretSubsystem {
     // ==========================================
     // TURRET LIMITS
     // ==========================================
-    private static final double MIN_ANGLE = -90.0;
-    private static final double MAX_ANGLE = 170.0;
+    private static final double MIN_ANGLE = -179.0;
+    private static final double MAX_ANGLE = 179.0;
     private static final double MAX_POWER = 1.0;
     // ==========================================
     // CONSTRUCTOR

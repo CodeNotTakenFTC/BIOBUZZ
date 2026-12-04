@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 @TeleOp(name="MAIN_MAIN_V2", group="MAIN")
 public class MAIN_MAIN_V2 extends LinearOpMode {
 
-    private static final double PULLEY_RATIO = 1.5;
+    private static final double PULLEY_RATIO = 1.0;
     private double outtakePower = 0.58 * PULLEY_RATIO;
 
     // Power calculation flags
