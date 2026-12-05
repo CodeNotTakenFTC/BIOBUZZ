@@ -1,11 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.math.Pose;
-import static com.pedropathing.api.Paths.*;
+import static com.pedropathing.api.Paths.curve;
+import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.conditional;
 import static com.pedropathing.ivy.commands.Commands.instant;
@@ -14,6 +10,11 @@ import static com.pedropathing.ivy.commands.Commands.waitUntil;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -25,8 +26,8 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
-@Autonomous(name = "Auto_PedroV2")
-public class Auto_PedroV2 extends LinearOpMode {
+@Autonomous(name = "Auto_PedroV2tip_smart2_5")
+public class Auto_PedroV2tip_smart2_5 extends LinearOpMode {
 
     private IntakeSubsystem intake;
     private OuttakeSubsystem outtake;
@@ -146,9 +147,9 @@ public class Auto_PedroV2 extends LinearOpMode {
                 waitMs(100),
                 follow(follower, gardenAwayToFarShooting()),
 
-                // SHOOT 4 IF CELL TIPPED
-                shootPollen(),
-                //scoreHive(),
+                // SHOOT 4 IF CELL TIPPED // TODO
+                //shootPollen(),
+                scoreHive(),
 
                 // COLLECT FROM FAR FLOWER
                 instant(() -> intake.flowerDown()),
@@ -159,9 +160,9 @@ public class Auto_PedroV2 extends LinearOpMode {
                 follow(follower, farFlowerCollectToFarShooting()),
                 instant(() -> intake.flowerUp()),
 
-                // SHOOT 4 IF CELL TIPPED - *TIP 2*
-                shootPollen(),
-                //scoreHive(),
+                // SHOOT 4 IF CELL TIPPED - *TIP 2* // TODO
+                //shootPollen(),
+                scoreHive(),
 
                 // DRIVE TO NEAR FLOWER, COLLECT, DRIVE TO FAR SHOOTING
                 follow(follower, farShootingToNearFlower()),
@@ -174,9 +175,9 @@ public class Auto_PedroV2 extends LinearOpMode {
                 //follow(follower, nearFlowerToNearShooting()),
                 follow(follower, nearFlowerToFarShooting()),
 
-                // SHOOT 4 IF CELL TIPPED - *TIP 2.5*
-                shootPollen(),
-                //scoreHive(),
+                // SHOOT 4 IF CELL TIPPED - *TIP 2.5* // TODO
+                //shootPollen(),
+                scoreHive(),
 
                 // PARK
                 //follow(follower, nearShootingToPark())

@@ -15,7 +15,7 @@ public class TurretSubsystem {
     // ==========================================
     // FIELD TARGET (inches)
     // ==========================================
-    public static double TARGET_X = 56;    //  0 RR  48 great for teleop
+    public static double TARGET_X = 52;    //  0 RR  48 great for teleop
     public static double TARGET_Y = 62;    // -9 RR  62
 
     // ==========================================

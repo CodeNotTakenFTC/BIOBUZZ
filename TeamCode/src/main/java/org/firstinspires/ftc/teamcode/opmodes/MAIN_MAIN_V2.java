@@ -25,7 +25,7 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 public class MAIN_MAIN_V2 extends LinearOpMode {
 
     private static final double PULLEY_RATIO = 1.0;
-    private double outtakePower = 0.58 * PULLEY_RATIO;
+    private double outtakePower = 0.575 * PULLEY_RATIO;
 
     // Power calculation flags
     private boolean useOdometryPower = false;
