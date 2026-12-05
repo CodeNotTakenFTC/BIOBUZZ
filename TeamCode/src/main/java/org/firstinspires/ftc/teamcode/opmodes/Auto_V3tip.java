@@ -35,7 +35,7 @@ public class Auto_V3tip extends LinearOpMode {
     private HiveSubsystem hive;
 
     private final double PULLEY_RATIO = 1.0;
-    private final double outtakePower = 0.565 * PULLEY_RATIO;
+    private final double outtakePower = 0.56 * PULLEY_RATIO;
     private final double chargeTime = 5000;
     private final double waitTime = 1000;
     private final double flowerWait = 800;
@@ -60,10 +60,11 @@ public class Auto_V3tip extends LinearOpMode {
     private final Pose flowerToFlowerControl = p.of(15, 97, 0);
     private final Pose nearFlowerCollect = p.of(15.5, 48, 0);
     private final Pose nearShootToParkControl = p.of(25, 34, 0);
-    private final Pose alliancePickup = p.of(10, 120, 0);
+    private final Pose alliancePickup = p.of(10, 120, 270);
+    private final Pose alliancePickupStop = p.of(10, 110, 270);
     private final Pose allianceControl = p.of(25, 34, 0);
 
-    private final Pose park = p.of(12, 100, 0);
+    private final Pose park = p.of(16, 100, 0);
 
 
     public Path startToGarden() {
@@ -130,8 +131,12 @@ public class Auto_V3tip extends LinearOpMode {
         return line(farShooting, park).linear(farShooting, park);
     }
 
-    public Path nearShootingToAlliancePickup() {
-        return curve(nearShooting, allianceControl, alliancePickup).linear(nearShooting, alliancePickup);
+    public Path nearShootingToAlliancePickupStop() {
+        return curve(nearShooting, allianceControl, alliancePickupStop).linear(nearShooting, alliancePickupStop);
+    }
+
+    public Path alliancePickupStopToAlliancePickup() {
+        return line(alliancePickupStop, alliancePickup).linear(alliancePickupStop, alliancePickup);
     }
 
     public Path alliancePickupToNearShooting() {
@@ -189,7 +194,8 @@ public class Auto_V3tip extends LinearOpMode {
                 shootPollen(),
                 //scoreHive(),
 
-                follow(follower, nearShootingToAlliancePickup()),
+                follow(follower, nearShootingToAlliancePickupStop()),
+                followWithTimeout(alliancePickupStopToAlliancePickup(), 500),
                 follow(follower, alliancePickupToNearShooting()),
 
                 shootPollen(),
