@@ -143,7 +143,6 @@ public class Auto_V3tip extends LinearOpMode {
         return curve(alliancePickup, allianceControl, nearShooting).linear(alliancePickup, nearShooting);
     }
 
-
     private Command autoRoutine() {
         return sequential(
 
