@@ -132,7 +132,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             // ----------------------------------------
             // SELECT POWER MODE
             // ----------------------------------------
-
             // R3 = Odometry automatic mode
             if (gamepad1.right_stick_button && !lastR3) {
                 useOdometryPower = true;
@@ -146,7 +145,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
             }
             lastB = gamepad1.b;
 
-
             // ----------------------------------------
             // AUTOMATIC POWER UPDATES
             // ----------------------------------------
@@ -158,7 +156,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
                 distanceAvailable = true;
             }
 
-            // TODO: adjust these for actual field conditions
             double Y_MAX = 0.6;
             double Y_MIN = 0.58;
             double X_MAX = 42;
@@ -173,18 +170,6 @@ public class MAIN_MAIN_V2 extends LinearOpMode {
                     outtakePower = Math.min(Y_MAX, Y_MIN + slope * (selectedDistance - X_MIN));
 
                 }
-
-            /*
-                if (selectedDistance < 36) {
-                    outtakePower = 0.58;
-                }
-                else if (selectedDistance < 42) {
-                    outtakePower = 0.60;
-                }
-                else {
-                    outtakePower = 0.62;
-                }
-           */
             }
 
             // ----------------------------------------
