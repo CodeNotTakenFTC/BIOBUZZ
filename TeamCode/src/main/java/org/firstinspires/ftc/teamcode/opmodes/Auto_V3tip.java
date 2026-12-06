@@ -36,9 +36,9 @@ public class Auto_V3tip extends LinearOpMode {
 
     private final double PULLEY_RATIO = 1.0;
     private final double outtakePower = 0.56 * PULLEY_RATIO;
-    private final double chargeTime = 5000;
-    private final double waitTime = 1000;
-    private final double flowerWait = 800;
+    private final double chargeTime = 4000;
+    private final double waitTime = 800;
+    private final double flowerWait = 500;
     private final double limelightWait = 500;
 
     private ElapsedTime pathTimer = new ElapsedTime();
@@ -162,14 +162,14 @@ public class Auto_V3tip extends LinearOpMode {
                 waitMs(100),
                 follow(follower, gardenAwayToFarShooting()),
 
-                // SHOOT 4 IF CELL TIPPED *1.5*
+                // SHOOT 4 *1.5*
                 shootPollen(),
                 //scoreHive(),
 
                 // COLLECT FROM FAR FLOWER
                 instant(() -> intake.flowerDown()),
                 follow(follower, farShootingToFarFlowerInFront()),
-                followWithTimeout(farFlowerCollect(), 1000),
+                followWithTimeout(farFlowerCollect(), 500),
                 waitMs(flowerWait),
                 follow(follower, farFlowerCollectToInFront()),
                 follow(follower, farFlowerCollectToFarShooting()),
@@ -183,7 +183,7 @@ public class Auto_V3tip extends LinearOpMode {
                 follow(follower, farShootingToNearFlower()),
                 instant(() -> intake.flowerDown()),
                 waitMs(500),
-                followWithTimeout(nearFlowerCollect(), 1000),
+                followWithTimeout(nearFlowerCollect(), 500),
                 waitMs(flowerWait),
                 follow(follower, nearFlowerCollectToNearFlower()),
                 instant(() -> intake.flowerUp()),
@@ -191,11 +191,12 @@ public class Auto_V3tip extends LinearOpMode {
                 //follow(follower, nearFlowerToFarShooting()),
 
                 // SHOOT 4 IF CELL TIPPED - *TIP 2.5*
-                shootPollen(),
-                //scoreHive(),
+                //shootPollen(),
+                scoreHive(),
 
                 follow(follower, nearShootingToAlliancePickupStop()),
                 followWithTimeout(alliancePickupStopToAlliancePickup(), 500),
+                waitMs(200),
                 follow(follower, alliancePickupToNearShooting()),
 
                 shootPollen(),
