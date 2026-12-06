@@ -35,7 +35,7 @@ public class Auto_V3tip extends LinearOpMode {
     private HiveSubsystem hive;
 
     private final double PULLEY_RATIO = 1.0;
-    private final double outtakePower = 0.56 * PULLEY_RATIO;
+    private final double outtakePower = 0.565 * PULLEY_RATIO;
     private final double chargeTime = 4000;
     private final double waitTime = 800;
     private final double flowerWait = 500;
