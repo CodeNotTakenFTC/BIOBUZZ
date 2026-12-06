@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
 @Config
 @TeleOp(name="MAIN_MAIN_V3", group="MAIN")
-public class MAIN_MAIN_V3 extends LinearOpMode {
+public class MAIN_MAIN_V3_SAIRAM extends LinearOpMode {
 
     private static final double PULLEY_RATIO = 1.0;
     private double outtakePower = 0.575 * PULLEY_RATIO;
