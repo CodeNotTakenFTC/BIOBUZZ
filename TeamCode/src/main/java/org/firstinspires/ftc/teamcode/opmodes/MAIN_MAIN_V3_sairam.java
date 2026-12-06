@@ -24,10 +24,10 @@ public class MAIN_MAIN_V3_sairam extends LinearOpMode {
     private static final double PULLEY_RATIO = 1.0;
     private double outtakePower = 0.575 * PULLEY_RATIO;
 
-    public static double NOMINAL_VOLTAGE = 12.5;
+    //public static double NOMINAL_VOLTAGE = 12.5;
     public static double FLIGHT_TIME_PER_INCH = 0.008;
     public static double[] DISTANCES = {36.0, 42.0, 54.0, 66.0};
-    public static double[] POWERS    = {0.48, 0.50, 0.54, 0.59};
+    public static double[] POWERS    = {0.575, 0.58, 0.60, 0.63};
 
     // Power calculation flags
     private boolean useOdometryPower = false;
@@ -184,12 +184,12 @@ public class MAIN_MAIN_V3_sairam extends LinearOpMode {
             }
 
             double currentVoltage = voltageSensor.getVoltage();
-            double voltageMultiplier = (currentVoltage > 5.0) ? (NOMINAL_VOLTAGE / currentVoltage) : 1.0;
+            //double voltageMultiplier = (currentVoltage > 5.0) ? (NOMINAL_VOLTAGE / currentVoltage) : 1.0;
 
             // Update power continuously in automatic mode
             if (!outtakeManualMode && distanceAvailable) {
                 double basePower = interpolatePower(selectedDistance);
-                outtakePower = Math.min(1.0, basePower * voltageMultiplier * PULLEY_RATIO);
+                outtakePower = Math.min(1.0, basePower * PULLEY_RATIO);
             }
 
             // ----------------------------------------
@@ -298,7 +298,7 @@ public class MAIN_MAIN_V3_sairam extends LinearOpMode {
             telemetry.addData("Power Mode",
                     outtakeManualMode ? "MANUAL" :
                             useOdometryPower ? "ODOMETRY AUTO" : "FIXED POWER");
-            telemetry.addData("Battery Voltage", "%.2f V (x%.2f)", currentVoltage, voltageMultiplier);
+            //telemetry.addData("Battery Voltage", "%.2f V (x%.2f)", currentVoltage, voltageMultiplier);
             telemetry.addData("Raw / Effective Dist", "%.1f / %.1f in", rawDistance, selectedDistance);
             telemetry.addData("Outtake Power", "%.3f", outtakePower);
             telemetry.addLine("--- TURRET ---");
