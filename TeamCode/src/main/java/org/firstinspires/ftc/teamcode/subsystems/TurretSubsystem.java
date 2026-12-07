@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.roadrunner.Pose2d;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,10 +8,19 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+@Config
 public class TurretSubsystem {
 
     private final DcMotorEx turretMotor;
     private boolean manualDriving = false;
+
+    // ==========================================
+    // LIVE AIMING TELEMETRY
+    // ==========================================
+    private double currentDistance = 0;
+    private double currentAngleOffset = 0;
+    private double currentTargetAngle = 0;
+    private double currentTurretAngle = 0;
 
     // ==========================================
     // FIELD TARGET (inches)
@@ -31,6 +41,7 @@ public class TurretSubsystem {
     private static final double MIN_ANGLE = -179.0;
     private static final double MAX_ANGLE = 179.0;
     private static final double MAX_POWER = 1.0;
+
     // ==========================================
     // CONSTRUCTOR
     // ==========================================
@@ -51,7 +62,7 @@ public class TurretSubsystem {
     // ==========================================
     // UPDATE TURRET AIM
     // ==========================================
-
+    
     // ROADRUNNER
     public void update(Pose2d robotPose) {
 
@@ -108,7 +119,7 @@ public class TurretSubsystem {
 
     public void manualControl(double stickInput) {
 
-        // Deadzone prevents accidental movement.
+        // Dead zone prevents accidental movement.
         if (Math.abs(stickInput) > 0.08) {
 
             // Switch to manual motor control when needed.
@@ -149,5 +160,21 @@ public class TurretSubsystem {
 
     public void stop() {
         turretMotor.setPower(0);
+    }
+
+    public double getDistance() {
+        return currentDistance;
+    }
+
+    public double getAngleOffset() {
+        return currentAngleOffset;
+    }
+
+    public double getFieldTargetAngle() {
+        return currentTargetAngle;
+    }
+
+    public double getCalculatedTurretAngle() {
+        return currentTurretAngle;
     }
 }
