@@ -25,8 +25,8 @@ import org.firstinspires.ftc.teamcode.subsystems.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OuttakeSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.TurretSubsystem;
 
-@Autonomous(name = "Auto_PedroV2tip")
-public class Auto_PedroV2tip extends LinearOpMode {
+@Autonomous(name = "Auto_V2tip")
+public class Auto_V2tip extends LinearOpMode {
 
     private IntakeSubsystem intake;
     private OuttakeSubsystem outtake;
@@ -34,7 +34,7 @@ public class Auto_PedroV2tip extends LinearOpMode {
     private HiveSubsystem hive;
 
     private final double PULLEY_RATIO = 1.0;
-    private final double outtakePower = 0.56 * PULLEY_RATIO;
+    private final double outtakePower = 0.565 * PULLEY_RATIO;
     private final double chargeTime = 5000;
     private final double waitTime = 1000;
     private final double flowerWait = 800;
