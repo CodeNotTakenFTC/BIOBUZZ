@@ -139,7 +139,6 @@ public class TurretSubsystem {
     // ==========================================
     // TELEMETRY HELPERS
     // ==========================================
-
     public int getCurrentPosition() {
         return turretMotor.getCurrentPosition();
     }
