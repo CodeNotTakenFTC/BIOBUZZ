@@ -21,7 +21,7 @@ public class OuttakeSubsystem {
     public static double P = 25.0;
     public static double I = 0.0;
     public static double D = 0.0;
-    public static double F = 13.0;
+    public static double F = 16.0;
 
     // Servo positions
     private static final double SERVO_OPEN = 0.0;
